@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>关于我 — 一个人的全栈团队</title>
+  <meta name="description" content="从画图到上线，App、小程序、网站全链路独立交付。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><span class="dot"></span>Solo Dev</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="index.html#works">作品</a></li>
+      <li><a href="about.html" class="active">关于我</a></li>
+      <li><a href="services.html">服务与报价</a></li>
+      <li><a href="contact.html" class="nav-cta">聊聊你的想法</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <span class="section-label">About</span>
+    <h1>一个人的全栈团队</h1>
+    <p>从第一行代码到上线运维，全链路独立交付。</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="about-content">
+      <div class="about-story">
+        <p>
+          我是一个<strong>全栈独立开发者</strong>。不是那种"前端写一点、后端调一下"的全栈，
+          而是从产品需求分析、UI 设计、iOS/Android/Web/小程序开发、后端架构、服务器运维，
+          到最终上线发布，<strong>一个人全部搞定</strong>。
+        </p>
+        <p>
+          这意味着什么？意味着你不需要跟五个人沟通 — 销售、产品、设计、开发、测试。
+          你只需要跟我一个人说，<strong>你说的就是最终需求</strong>，不会传三遍就变形。
+        </p>
+        <p>
+          我的代表作是<strong>食光记打卡</strong> — 一个 AI 拍照识餐应用。
+          从 SwiftUI 原生 iOS 到 Android APK，从 Web 版到微信小程序，
+          从 Node.js 后端到 Docker 部署，<strong>11,600+ 行代码，一个人独立完成</strong>。
+        </p>
+        <p>
+          我相信：<strong>交付即上线</strong>。不是给你一堆代码和文档让你自己折腾，
+          是给你能装到手机上、能打开浏览器用的东西。每个作品都能真机试，扫码就能体验。
+        </p>
+      </div>
+      <div>
+        <h3 style="margin-bottom: 24px;">技术栈</h3>
+        <div class="tech-stack-grid">
+          <div class="tech-item glass">
+            <h4>iOS</h4>
+            <p>SwiftUI, @Observable, Core Animation, AVFoundation</p>
+          </div>
+          <div class="tech-item glass">
+            <h4>Android</h4>
+            <p>Capacitor, 原生插件, 签名构建</p>
+          </div>
+          <div class="tech-item glass">
+            <h4>Web</h4>
+            <p>HTML/CSS/JS, 响应式, PWA, Canvas</p>
+          </div>
+          <div class="tech-item glass">
+            <h4>小程序</h4>
+            <p>微信小程序原生, 云开发, 微信登录支付</p>
+          </div>
+          <div class="tech-item glass">
+            <h4>后端</h4>
+            <p>Node.js, SQLite, RESTful API</p>
+          </div>
+          <div class="tech-item glass">
+            <h4>运维</h4>
+            <p>Docker, Nginx, HTTPS, 自动备份</p>
+          </div>
+          <div class="tech-item glass">
+            <h4>AI</h4>
+            <p>多模态模型, 图像识别, 智能限流</p>
+          </div>
+          <div class="tech-item glass">
+            <h4>设计</h4>
+            <p>Design Token, 组件库, 双主题系统</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>想合作？</h2>
+    <p>先聊聊，不收费。</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-primary">联系方式</a>
+      <a href="index.html#works" class="btn btn-secondary">看看作品</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-copy">&copy; 2026 Solo Dev. 一个人的全栈团队 · 微信 jpruby</div>
+    <ul class="footer-links">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="services.html">服务</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+</script>
+
+</body>
+</html>

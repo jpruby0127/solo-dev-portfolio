@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>食光记打卡 — AI 拍照识餐应用</title>
+  <meta name="description" content="拍张照片，AI 帮你算出这餐多少卡。iOS 原生、Android、Web、微信小程序四端完整交付。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><span class="dot"></span>Solo Dev</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="index.html#works" class="active">作品</a></li>
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务与报价</a></li>
+      <li><a href="contact.html" class="nav-cta">聊聊你的想法</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="container">
+    <div class="detail-hero-info">
+      <span class="section-label">Project 01</span>
+      <h1>食光记打卡</h1>
+      <p class="work-oneliner">拍张照片，AI 帮你算出这餐多少卡。</p>
+      <div class="work-tags" style="margin: 20px 0;">
+        <span class="tag">SwiftUI</span>
+        <span class="tag">AI 多模态</span>
+        <span class="tag">Canvas</span>
+        <span class="tag">Node.js</span>
+        <span class="tag">Docker</span>
+        <span class="tag">SQLite</span>
+        <span class="tag">Nginx</span>
+      </div>
+      <div class="work-actions">
+        <a href="#experience" class="btn btn-primary btn-sm">扫码立即体验</a>
+        <a href="#gallery" class="btn btn-secondary btn-sm">看看界面</a>
+      </div>
+    </div>
+    <div class="work-visual work-visual--contain" style="height: 380px;">
+      <img src="assets/images/multi-device.jpg" alt="食光记打卡：iOS 客户端、Web 版与管理后台" width="1600" height="900">
+    </div>
+  </div>
+</section>
+
+<section class="detail-section">
+  <div class="container">
+    <h2>核心亮点</h2>
+    <div class="detail-features">
+      <div class="detail-feature glass">
+        <h4>四端全套做完</h4>
+        <p>iOS 原生、Android APK、Web、微信小程序，同一套后端。一套代码逻辑，四个平台交付。</p>
+      </div>
+      <div class="detail-feature glass">
+        <h4>AI 拍照识别</h4>
+        <p>多模态模型识别食物、估算份量与热量，带失败降级和每日限流，确保成本可控。</p>
+      </div>
+      <div class="detail-feature glass">
+        <h4>手帐图引擎</h4>
+        <p>Canvas 手写 4 套贴纸模板（奶油便签 / 拍立得 / 夜灯 / 简约），实时预览、一键存相册。</p>
+      </div>
+      <div class="detail-feature glass">
+        <h4>自建后端与运维</h4>
+        <p>Node + SQLite + Docker + Nginx + HTTPS，跑在自己的服务器上，全链路自主可控。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-section" id="gallery">
+  <div class="container">
+    <div class="gallery-head">
+      <div>
+        <h2>界面一览</h2>
+        <p class="gallery-hint">左右滑动查看 · 暗黑 / 白天双主题，6 个核心页面</p>
+      </div>
+    </div>
+    <div class="gallery-strip">
+      <div class="gallery-item">
+        <div class="phone-frame"><img src="assets/images/ios-dark-home.jpg" alt="暗黑主题首页：今日热量环形进度、蛋白质脂肪碳水与喝水打卡" width="719" height="1560" loading="lazy"></div>
+        <div class="gallery-caption">暗黑主题 · 今日概览</div>
+      </div>
+      <div class="gallery-item">
+        <div class="phone-frame"><img src="assets/images/ios-dark-report.jpg" alt="暗黑主题报告页：日历按日标注热量状态，下方为当日餐次记录" width="719" height="1560" loading="lazy"></div>
+        <div class="gallery-caption">暗黑主题 · 日历报告</div>
+      </div>
+      <div class="gallery-item">
+        <div class="phone-frame"><img src="assets/images/ios-dark-profile.jpg" alt="暗黑主题我的页：昵称、身体数据、热量与饮水目标" width="719" height="1560" loading="lazy"></div>
+        <div class="gallery-caption">暗黑主题 · 我的与目标</div>
+      </div>
+      <div class="gallery-item">
+        <div class="phone-frame"><img src="assets/images/ios-light-home.jpg" alt="白天主题首页：今日热量环形进度、蛋白质脂肪碳水与喝水打卡" width="719" height="1560" loading="lazy"></div>
+        <div class="gallery-caption">白天主题 · 今日概览</div>
+      </div>
+      <div class="gallery-item">
+        <div class="phone-frame"><img src="assets/images/ios-light-report.jpg" alt="白天主题报告页：日历按日标注热量状态，下方为当日餐次记录" width="719" height="1560" loading="lazy"></div>
+        <div class="gallery-caption">白天主题 · 日历报告</div>
+      </div>
+      <div class="gallery-item">
+        <div class="phone-frame"><img src="assets/images/ios-light-profile.jpg" alt="白天主题我的页：手帐风格、主题外观、字体大小与震动反馈" width="719" height="1560" loading="lazy"></div>
+        <div class="gallery-caption">白天主题 · 我的与设置</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-section">
+  <div class="container">
+    <h2>手帐图引擎 · 4 套贴纸模板</h2>
+    <p class="section-desc" style="margin-bottom: 32px;">Canvas 手写绘制，实时预览，一键保存到相册。全部在客户端完成，不依赖服务端渲染。</p>
+    <div class="sticker-grid">
+      <div class="sticker-card">
+        <img src="assets/images/sticker-cream.jpg" alt="奶油便签贴纸模板" width="1030" height="1400" loading="lazy">
+        <div class="sticker-label">奶油便签 <span>01</span></div>
+      </div>
+      <div class="sticker-card">
+        <img src="assets/images/sticker-polaroid.jpg" alt="拍立得贴纸模板" width="1030" height="1400" loading="lazy">
+        <div class="sticker-label">拍立得 <span>02</span></div>
+      </div>
+      <div class="sticker-card">
+        <img src="assets/images/sticker-night.jpg" alt="夜灯贴纸模板" width="1030" height="1400" loading="lazy">
+        <div class="sticker-label">夜灯 <span>03</span></div>
+      </div>
+      <div class="sticker-card">
+        <img src="assets/images/sticker-simple.jpg" alt="简约贴纸模板" width="1030" height="1400" loading="lazy">
+        <div class="sticker-label">简约 <span>04</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-section">
+  <div class="container">
+    <h2>同一套后端的 Web 版</h2>
+    <p class="section-desc" style="margin-bottom: 32px;">同一份数据，手机上记的餐，浏览器里也能看。</p>
+    <div class="detail-features">
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+          <span class="browser-url">食光记 · 今日</span>
+        </div>
+        <img src="assets/images/web-home.jpg" alt="食光记 Web 版首页" width="714" height="2400" loading="lazy">
+      </div>
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+          <span class="browser-url">食光记 · 报告</span>
+        </div>
+        <img src="assets/images/web-report.jpg" alt="食光记 Web 版报告页" width="627" height="2600" loading="lazy">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-section" id="experience">
+  <div class="container">
+    <h2>真机体验</h2>
+    <p class="section-desc" style="margin-bottom: 40px;">不用听我说，扫个码自己试。</p>
+    <div class="entry-grid">
+      <div class="qr-card glass">
+        <img src="assets/images/mini-program-code.png" alt="食光记打卡微信小程序码" width="430" height="430">
+        <div class="qr-caption">微信扫码，或搜索「食光记打卡」</div>
+      </div>
+      <div>
+        <h3 style="margin-bottom: 12px;">微信小程序已上线</h3>
+        <ul class="entry-notes">
+          <li><strong>拍照识餐</strong> — 拍一张就出菜品、份量与热量，结果可修改</li>
+          <li><strong>热量与饮水打卡</strong> — 每日目标、日历趋势、AI 饮食建议</li>
+          <li><strong>手帐贴纸</strong> — 4 套模板一键生成，保存到相册分享</li>
+          <li><strong>iOS / Android / Web 版</strong> — 内测中，联系我获取安装包和体验链接</li>
+        </ul>
+        <div class="work-actions">
+          <a href="contact.html" class="btn btn-primary btn-sm">联系我获取安装包</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-section">
+  <div class="container">
+    <h2>宣传海报</h2>
+    <p class="section-desc" style="margin-bottom: 40px;">上线时自己做的一张推广图，卖点、界面和小程序码放在一张图里，发朋友圈和社群直接用。</p>
+    <div class="entry-grid">
+      <div class="qr-card glass poster-card">
+        <img src="assets/images/mini-program-qr.png" alt="食光记打卡小程序宣传海报" width="900" height="900" loading="lazy">
+        <div class="qr-caption">对外宣传物料 · 独立设计</div>
+      </div>
+      <div>
+        <h3 style="margin-bottom: 12px;">一张图讲清产品</h3>
+        <ul class="entry-notes">
+          <li><strong>卖点前置</strong> — 拍照识餐、热量记录、饮水打卡、趋势报告，三秒看懂能做什么</li>
+          <li><strong>真实界面</strong> — 直接放产品截图，不用效果图</li>
+          <li><strong>扫码直达</strong> — 海报自带小程序码，长按或扫码都能体验</li>
+        </ul>
+        <div class="work-actions">
+          <a href="#experience" class="btn btn-secondary btn-sm">看真机体验</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-section">
+  <div class="container">
+    <h2>数据佐证</h2>
+    <div class="data-bar glass" style="max-width: 640px;">
+      <div class="data-item">
+        <div class="data-value">11,600<span class="accent">+</span></div>
+        <div class="data-label">行代码</div>
+      </div>
+      <div class="data-item">
+        <div class="data-value">12</div>
+        <div class="data-label">个 Swift 文件</div>
+      </div>
+      <div class="data-item">
+        <div class="data-value">1</div>
+        <div class="data-label">人独立完成</div>
+      </div>
+      <div class="data-item">
+        <div class="data-value">4</div>
+        <div class="data-label">个平台</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>也想做一个类似的？</h2>
+    <p>从 0 到上线，一个人搞定。</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-primary">聊聊你的想法</a>
+      <a href="index.html#works" class="btn btn-secondary">看更多作品</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-copy">&copy; 2026 Solo Dev. 一个人的全栈团队 · 微信 jpruby</div>
+    <ul class="footer-links">
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+</script>
+
+</body>
+</html>

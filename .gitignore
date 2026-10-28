@@ -1,0 +1,12 @@
+.DS_Store
+Thumbs.db
+node_modules/
+
+# Qoder Sites deployment descriptor (contains cloud resource IDs)
+*.qoder.site
+.qoder/
+
+# Local environment overrides
+.env
+.env.*
+!.env.example

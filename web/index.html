@@ -1,0 +1,387 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>全栈独立开发者 — 从画图到上线，一个人搞定</title>
+  <meta name="description" content="一个人的全栈团队：iOS / Android / Web / 小程序 / 后端 / 运维，从第一行代码到上线运维，全链路独立交付。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- Navigation -->
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><span class="dot"></span>Solo Dev</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html" class="active">首页</a></li>
+      <li><a href="#works">作品</a></li>
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务与报价</a></li>
+      <li><a href="contact.html" class="nav-cta">聊聊你的想法</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="container hero-container">
+    <div class="hero-content">
+      <h1>你的 App，<br><span class="gradient-text">一个人就能做完</span></h1>
+      <p class="hero-subtitle">iOS / Android / Web / 小程序 / 后端 / 运维，从第一行代码到上线运维，全链路独立交付。</p>
+      <div class="hero-actions">
+        <a href="#works" class="btn btn-primary">看看我做过什么</a>
+        <a href="contact.html" class="btn btn-secondary">聊聊你的想法</a>
+      </div>
+      <div class="data-bar glass">
+        <div class="data-item">
+          <div class="data-value">11,600<span class="accent">+</span></div>
+          <div class="data-label">行生产代码</div>
+        </div>
+        <div class="data-item">
+          <div class="data-value">4<span class="accent"> 个端</span></div>
+          <div class="data-label">iOS / Android / Web / 小程序</div>
+        </div>
+        <div class="data-item">
+          <div class="data-value">1<span class="accent"> 个人</span></div>
+          <div class="data-label">独立完成</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <img src="assets/images/multi-device.jpg" alt="食光记打卡：iOS 客户端、Web 版与管理后台" width="1600" height="900">
+    </div>
+  </div>
+</section>
+
+<!-- Works -->
+<section id="works">
+  <div class="container">
+    <span class="section-label">Portfolio</span>
+    <h2>作品展示</h2>
+    <p class="section-desc">每个作品都能真机试 —— 扫码下载、点开就能用，不是截图吹牛。</p>
+
+    <div class="works-grid">
+      <!-- Work 1: 食光记 -->
+      <div class="work-card glass animate-in">
+        <div class="work-info">
+          <div class="work-oneliner">拍张照片，AI 帮你算出这餐多少卡</div>
+          <h3 class="work-title">食光记打卡 — AI 拍照识餐应用</h3>
+          <div class="work-tags">
+            <span class="tag">SwiftUI</span>
+            <span class="tag">AI 多模态</span>
+            <span class="tag">Canvas</span>
+            <span class="tag">Node.js</span>
+            <span class="tag">Docker</span>
+          </div>
+          <ul class="work-highlights">
+            <li><strong>四端全套做完</strong> — iOS 原生、Android APK、Web、微信小程序，同一套后端</li>
+            <li><strong>AI 拍照识别</strong> — 多模态模型识别食物、估算份量与热量，带失败降级和每日限流</li>
+            <li><strong>手帐图引擎</strong> — Canvas 手写 4 套贴纸模板，实时预览、一键存相册</li>
+            <li><strong>自建后端与运维</strong> — Node + SQLite + Docker + Nginx + HTTPS，跑在自己的服务器上</li>
+          </ul>
+          <div class="work-stats">11,600+ 行代码 · 12 个 Swift 文件 · 独立完成 · 从 0 到真机上线</div>
+          <div class="work-actions">
+            <a href="work-shiguangji.html" class="btn btn-sm btn-secondary">查看详情</a>
+            <a href="work-shiguangji.html#experience" class="btn btn-sm btn-secondary">微信扫码体验</a>
+          </div>
+        </div>
+        <div class="work-visual work-visual--contain">
+          <img src="assets/images/multi-device.jpg" alt="食光记打卡多端界面" width="1600" height="900" loading="lazy">
+        </div>
+      </div>
+
+      <!-- Work 2: 运营管理后台 -->
+      <div class="work-card glass animate-in">
+        <div class="work-info">
+          <div class="work-oneliner">用户看得见的是 App，看不见的是这套后台</div>
+          <h3 class="work-title">运营管理后台 — 产品背后的系统</h3>
+          <div class="work-tags">
+            <span class="tag">Node.js</span>
+            <span class="tag">权限矩阵</span>
+            <span class="tag">数据看板</span>
+            <span class="tag">限流引擎</span>
+          </div>
+          <ul class="work-highlights">
+            <li><strong>四级角色体系</strong> — 超管 / 管理员 / VIP / 普通用户，权限矩阵精确到每个接口</li>
+            <li><strong>防误操作设计</strong> — 超管不可被删除、不可自我降级，注册信息不被登录流程覆盖</li>
+            <li><strong>数据看板</strong> — 注册/活跃、AI 用量、访客来源归属地、存储用量，一屏掌握</li>
+            <li><strong>AI 成本控制</strong> — 按用户按天限流，失败不扣次数，异常可一键应急关闭</li>
+          </ul>
+          <div class="work-actions">
+            <a href="work-admin.html" class="btn btn-sm btn-secondary">查看详情</a>
+          </div>
+        </div>
+        <div class="work-visual">
+          <img src="assets/images/admin-panel.jpg" alt="运营管理后台：功能开关、用户统计、AI 用量与数据看板" width="730" height="3200" loading="lazy">
+        </div>
+      </div>
+
+      <!-- Work 3: UI 设计系统 -->
+      <div class="work-card glass animate-in">
+        <div class="work-info">
+          <div class="work-oneliner">不是"随手写写样式"，是有规范的设计系统</div>
+          <h3 class="work-title">UI 设计系统</h3>
+          <div class="work-tags">
+            <span class="tag">Design Token</span>
+            <span class="tag">组件库</span>
+            <span class="tag">双主题</span>
+            <span class="tag">自定义字体</span>
+          </div>
+          <ul class="work-highlights">
+            <li><strong>统一 Design Token</strong> — 颜色 / 圆角 / 字号 / 间距，全局一致</li>
+            <li><strong>组件库</strong> — 三类按钮、卡片、胶囊、分段器，开箱即用</li>
+            <li><strong>暗色 / 亮色双主题</strong> + 多套配色方案</li>
+            <li><strong>自定义字体本地打包</strong> — 不依赖 CDN，加载更快</li>
+          </ul>
+          <div class="work-actions">
+            <a href="work-design-system.html" class="btn btn-sm btn-secondary">查看详情</a>
+          </div>
+        </div>
+        <div class="work-visual">
+          <div class="work-visual-gradient" style="background: var(--gradient-3);"></div>
+          <div class="ds-preview">
+            <div>
+              <div class="ds-preview-label">Color Tokens</div>
+              <div class="ds-swatches">
+                <span class="ds-swatch" style="background:#6c5ce7"></span>
+                <span class="ds-swatch" style="background:#00cec9"></span>
+                <span class="ds-swatch" style="background:#fd79a8"></span>
+                <span class="ds-swatch" style="background:#fdcb6e"></span>
+                <span class="ds-swatch" style="background:#0e1018"></span>
+              </div>
+            </div>
+            <div>
+              <div class="ds-preview-label">Components</div>
+              <div class="ds-row">
+                <span class="ds-btn">主按钮</span>
+                <span class="ds-btn ds-btn--ghost">次按钮</span>
+                <span class="ds-btn ds-btn--soft">胶囊</span>
+              </div>
+            </div>
+            <div>
+              <div class="ds-preview-label">Typography</div>
+              <div class="ds-type-sample">标题 Aa <span>正文 16px / 1.7</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Capability Matrix -->
+<section id="capabilities">
+  <div class="container">
+    <span class="section-label">Skills</span>
+    <h2>能力矩阵</h2>
+    <p class="section-desc">一个人 = 一个团队。没有产品经理传话、没有设计师扯皮、没有开发甩锅。</p>
+
+    <div class="capability-grid">
+      <div class="capability-card glass animate-in">
+        <div class="capability-icon">📱</div>
+        <h3>iOS 原生</h3>
+        <p>SwiftUI / @Observable / 动效 / 相机 / 相册 / 分享</p>
+        <div class="capability-problem">要上 App Store 的高质量 App</div>
+      </div>
+      <div class="capability-card glass animate-in">
+        <div class="capability-icon">🤖</div>
+        <h3>Android</h3>
+        <p>Capacitor 打包 / 原生插件 / 签名构建</p>
+        <div class="capability-problem">一套代码出安卓包，不用重写</div>
+      </div>
+      <div class="capability-card glass animate-in">
+        <div class="capability-icon">🌐</div>
+        <h3>Web 前端</h3>
+        <p>原生 JS / 响应式 / PWA / Canvas</p>
+        <div class="capability-problem">网页版、H5、管理后台</div>
+      </div>
+      <div class="capability-card glass animate-in">
+        <div class="capability-icon">💬</div>
+        <h3>微信小程序</h3>
+        <p>原生小程序 / 云开发 / 微信登录支付</p>
+        <div class="capability-problem">微信生态获客、无需下载</div>
+      </div>
+      <div class="capability-card glass animate-in">
+        <div class="capability-icon">⚙️</div>
+        <h3>后端与运维</h3>
+        <p>Node / SQLite / Docker / Nginx / HTTPS / 备份</p>
+        <div class="capability-problem">不用另找后端，不用另找运维</div>
+      </div>
+      <div class="capability-card glass animate-in">
+        <div class="capability-icon">🎨</div>
+        <h3>UI 设计</h3>
+        <p>设计系统 / 组件库 / 双主题 / 原型</p>
+        <div class="capability-problem">不用另找设计师，风格统一</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Why Me -->
+<section id="why-me">
+  <div class="container">
+    <span class="section-label">Why Me</span>
+    <h2>为什么找我</h2>
+    <p class="section-desc">交付即上线 —— 不是给你一堆代码和文档，是给你能装到手机上用的东西。</p>
+
+    <div class="comparison-wrapper glass animate-in" style="padding: 8px; overflow-x: auto;">
+      <table class="comparison-table">
+        <thead>
+          <tr>
+            <th>维度</th>
+            <th>外包公司</th>
+            <th>找我</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>对接人</td>
+            <td>销售 → 产品 → 设计 → 开发 → 测试，五个人</td>
+            <td>就一个人，你说的就是最终需求</td>
+          </tr>
+          <tr>
+            <td>排期</td>
+            <td>3 个月起步，改需求再排</td>
+            <td>按周推进，小改动当天改</td>
+          </tr>
+          <tr>
+            <td>成本</td>
+            <td>团队成本 + 管理成本 + 利润</td>
+            <td>只有开发成本，没有中间层</td>
+          </tr>
+          <tr>
+            <td>交付物</td>
+            <td>一堆文档 + 一堆代码，你还得找人接</td>
+            <td>能上线的产品 + 可维护的源码</td>
+          </tr>
+          <tr>
+            <td>沟通损耗</td>
+            <td>需求传三遍已经变形</td>
+            <td>零损耗，你直接跟我讲</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- Process -->
+<section id="process">
+  <div class="container">
+    <span class="section-label">Process</span>
+    <h2>服务流程</h2>
+    <p class="section-desc">降低决策门槛，每阶段都能看到东西。</p>
+
+    <div class="process-steps">
+      <div class="process-step animate-in">
+        <div class="step-number">01</div>
+        <div class="step-title">聊需求</div>
+        <div class="step-desc">免费，30 分钟帮你理清能不能做、大概多少钱</div>
+      </div>
+      <div class="process-step animate-in">
+        <div class="step-number">02</div>
+        <div class="step-title">出方案</div>
+        <div class="step-desc">技术选型 + 原型 + 报价，白纸黑字</div>
+      </div>
+      <div class="process-step animate-in">
+        <div class="step-number">03</div>
+        <div class="step-title">分阶段交付</div>
+        <div class="step-desc">每阶段都能看到东西，不用等到最后</div>
+      </div>
+      <div class="process-step animate-in">
+        <div class="step-number">04</div>
+        <div class="step-title">上线</div>
+        <div class="step-desc">帮你发布到 App Store / 应用市场 / 小程序 / 服务器</div>
+      </div>
+      <div class="process-step animate-in">
+        <div class="step-number">05</div>
+        <div class="step-title">交付源码</div>
+        <div class="step-desc">全部给你，不锁死，随时能换人维护</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Trust -->
+<section id="trust">
+  <div class="container">
+    <span class="section-label">Trust</span>
+    <h2>信任背书</h2>
+    <p class="section-desc">不用听我说，自己试。</p>
+
+    <div class="trust-grid">
+      <div class="trust-card glass animate-in">
+        <div class="trust-icon">📲</div>
+        <h3>作品能真机试</h3>
+        <p>扫码下载 APK / 打开网页版 / 扫小程序码，不用听我说</p>
+      </div>
+      <div class="trust-card glass animate-in">
+        <div class="trust-icon">📐</div>
+        <h3>代码有规范</h3>
+        <p>有设计系统文档、有架构说明，不是野路子</p>
+      </div>
+      <div class="trust-card glass animate-in">
+        <div class="trust-icon">📦</div>
+        <h3>源码全交付</h3>
+        <p>不搞"框架授权"那套，给就是给</p>
+      </div>
+      <div class="trust-card glass animate-in">
+        <div class="trust-icon">🔧</div>
+        <h3>可持续维护</h3>
+        <p>交付后能接维护，不是做完就跑</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section">
+  <div class="container">
+    <span class="section-label">Let's Talk</span>
+    <h2>有个想法？</h2>
+    <p>先聊聊，不收费。能不能做、大概多少钱，30 分钟内给你答案。</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-primary">聊聊你的想法</a>
+      <a href="services.html" class="btn btn-secondary">看看服务与报价</a>
+    </div>
+    <p style="margin-top: 24px; font-size: 0.9rem; color: var(--text-muted);">微信 jpruby · 备注「网站来的」</p>
+  </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-copy">&copy; 2026 Solo Dev. 一个人的全栈团队 · 微信 jpruby</div>
+    <ul class="footer-links">
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+// Mobile nav toggle
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+// Scroll animations
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.animate-in').forEach(el => observer.observe(el));
+</script>
+
+</body>
+</html>

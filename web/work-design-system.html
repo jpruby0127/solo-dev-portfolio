@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UI 设计系统</title>
+  <meta name="description" content="不是随手写写样式，是有规范的设计系统。统一 Design Token、组件库、双主题。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><span class="dot"></span>Solo Dev</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="index.html#works" class="active">作品</a></li>
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务与报价</a></li>
+      <li><a href="contact.html" class="nav-cta">聊聊你的想法</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="container">
+    <div class="detail-hero-info">
+      <span class="section-label">Project 03</span>
+      <h1>UI 设计系统</h1>
+      <p class="work-oneliner">不是"随手写写样式"，是有规范的设计系统。</p>
+      <div class="work-tags" style="margin: 20px 0;">
+        <span class="tag">Design Token</span>
+        <span class="tag">组件库</span>
+        <span class="tag">双主题</span>
+        <span class="tag">自定义字体</span>
+      </div>
+    </div>
+    <div class="work-visual" style="height: 360px;">
+      <div class="work-visual-gradient" style="background: var(--gradient-3);"></div>
+      <div class="ds-preview">
+        <div>
+          <div class="ds-preview-label">Color Tokens</div>
+          <div class="ds-swatches">
+            <span class="ds-swatch" style="background:#6c5ce7"></span>
+            <span class="ds-swatch" style="background:#00cec9"></span>
+            <span class="ds-swatch" style="background:#fd79a8"></span>
+            <span class="ds-swatch" style="background:#fdcb6e"></span>
+            <span class="ds-swatch" style="background:#0e1018"></span>
+          </div>
+        </div>
+        <div>
+          <div class="ds-preview-label">Components</div>
+          <div class="ds-row">
+            <span class="ds-btn">主按钮</span>
+            <span class="ds-btn ds-btn--ghost">次按钮</span>
+            <span class="ds-btn ds-btn--soft">胶囊</span>
+          </div>
+        </div>
+        <div>
+          <div class="ds-preview-label">Typography</div>
+          <div class="ds-type-sample">标题 Aa <span>正文 16px / 1.7</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-section">
+  <div class="container">
+    <h2>这套系统能干什么</h2>
+    <div class="data-bar glass" style="max-width: 720px;">
+      <div class="data-item">
+        <div class="data-value">4<span class="accent"> 套</span></div>
+        <div class="data-label">贴纸主题</div>
+      </div>
+      <div class="data-item">
+        <div class="data-value">2<span class="accent"> 主题</span></div>
+        <div class="data-label">暗色 / 亮色</div>
+      </div>
+      <div class="data-item">
+        <div class="data-value">1<span class="accent"> 套</span></div>
+        <div class="data-label">Design Token</div>
+      </div>
+      <div class="data-item">
+        <div class="data-value">0<span class="accent"> CDN</span></div>
+        <div class="data-label">字体本地打包</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-section">
+  <div class="container">
+    <h2>核心亮点</h2>
+    <div class="detail-features">
+      <div class="detail-feature glass">
+        <h4>统一 Design Token</h4>
+        <p>颜色 / 圆角 / 字号 / 间距，全局一致。改一处，全站生效。</p>
+      </div>
+      <div class="detail-feature glass">
+        <h4>组件库</h4>
+        <p>三类按钮、卡片、胶囊、分段器，开箱即用，风格统一。</p>
+      </div>
+      <div class="detail-feature glass">
+        <h4>暗色 / 亮色双主题</h4>
+        <p>多套配色方案，一键切换。不是写死颜色值，是系统级的主题能力。</p>
+      </div>
+      <div class="detail-feature glass">
+        <h4>自定义字体本地打包</h4>
+        <p>不依赖 CDN，加载更快，品牌感更强。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-section">
+  <div class="container">
+    <h2>这意味着什么？</h2>
+    <p style="font-size: 1.1rem; max-width: 640px; line-height: 1.9;">
+      这一块很重要 — 能让客户相信你不是"能写代码的程序员"，而是<strong style="color: var(--text);">能出成品的工程师</strong>。
+      有设计系统的项目，后续维护和扩展成本更低，视觉一致性更好，团队协作也更顺畅。
+    </p>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>想要有设计感的产品？</h2>
+    <p>不是能跑就行，是拿出来能用的成品。</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-primary">聊聊你的想法</a>
+      <a href="index.html#works" class="btn btn-secondary">看更多作品</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-copy">&copy; 2026 Solo Dev. 一个人的全栈团队 · 微信 jpruby</div>
+    <ul class="footer-links">
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+</script>
+
+</body>
+</html>

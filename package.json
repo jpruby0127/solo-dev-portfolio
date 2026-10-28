@@ -1,0 +1,16 @@
+{
+  "name": "solo-dev-portfolio",
+  "version": "1.0.0",
+  "private": false,
+  "description": "Dark glassmorphism portfolio for a solo full-stack developer, with a real message inbox backed by serverless functions.",
+  "type": "module",
+  "scripts": {
+    "dev": "node dev/preview-server.mjs",
+    "preview": "node dev/preview-server.mjs",
+    "test": "node dev/messages-routes.test.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "license": "MIT"
+}

@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>联系我</title>
+  <meta name="description" content="有个想法？先聊聊，不收费。30 分钟内给你答案。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><span class="dot"></span>Solo Dev</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="index.html#works">作品</a></li>
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务与报价</a></li>
+      <li><a href="contact.html" class="nav-cta active">聊聊你的想法</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<div class="page-header">
+  <div class="container">
+    <span class="section-label">Contact</span>
+    <h1>有个想法？</h1>
+    <p>先聊聊，不收费。能不能做、大概多少钱，30 分钟内给你答案。</p>
+  </div>
+</div>
+
+<section>
+  <div class="container">
+    <div class="contact-grid">
+      <form class="contact-form" id="contactForm" novalidate>
+        <div class="form-group">
+          <label for="name">你的名字</label>
+          <input type="text" id="name" name="name" placeholder="怎么称呼你" maxlength="60" autocomplete="name" required>
+        </div>
+        <div class="form-group">
+          <label for="contact">微信或邮箱</label>
+          <input type="text" id="contact" name="contact" placeholder="方便联系到你的方式" maxlength="120" required>
+        </div>
+        <div class="form-group">
+          <label for="projectType">项目类型</label>
+          <select id="projectType" name="project_type">
+            <option value="">还没想好</option>
+            <option value="App">App</option>
+            <option value="小程序">小程序</option>
+            <option value="网站">网站</option>
+            <option value="其他">其他</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="message">聊聊你的想法</label>
+          <textarea id="message" name="message" placeholder="想做什么、大概需求、预期时间，随便聊" maxlength="2000" required></textarea>
+        </div>
+        <div class="hp-field" aria-hidden="true">
+          <label for="website">网址</label>
+          <input type="text" id="website" name="website" tabindex="-1" autocomplete="off">
+        </div>
+        <button type="submit" class="btn btn-primary" id="submitBtn" style="width: 100%; justify-content: center;">发送留言</button>
+        <p id="formStatus" class="form-status" role="status" aria-live="polite" hidden></p>
+        <p style="font-size: 0.8rem; color: var(--text-muted); line-height: 1.6;">留言直接进我的收件箱，通常 24 小时内回复。不想填表就加微信 <strong>jpruby</strong>。</p>
+      </form>
+
+      <div class="contact-info-cards">
+        <div class="contact-info-card glass">
+          <div class="contact-info-icon">💬</div>
+          <div style="flex: 1; min-width: 0;">
+            <h4>微信</h4>
+            <p>jpruby · 添加时备注「网站来的」</p>
+          </div>
+          <button class="copy-btn" type="button" data-copy="jpruby">复制微信号</button>
+        </div>
+        <div class="contact-info-card glass">
+          <div class="contact-info-icon">⏰</div>
+          <div>
+            <h4>响应时间</h4>
+            <p>通常 30 分钟内回复，最迟不超过 24 小时</p>
+          </div>
+        </div>
+        <div class="contact-info-card glass">
+          <div class="contact-info-icon">🆓</div>
+          <div>
+            <h4>首次咨询免费</h4>
+            <p>30 分钟帮你理清能不能做、大概多少钱</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section" style="padding: 60px 0 100px;">
+  <div class="container">
+    <h2>或者直接看看</h2>
+    <div class="cta-actions">
+      <a href="index.html#works" class="btn btn-secondary">我的作品</a>
+      <a href="services.html" class="btn btn-secondary">服务与报价</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-copy">&copy; 2026 Solo Dev. 一个人的全栈团队 · 微信 jpruby</div>
+    <ul class="footer-links">
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务</a></li>
+      <li><a href="index.html">首页</a></li>
+      <li><a href="admin.html">留言管理</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script>
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+
+document.querySelectorAll('.copy-btn').forEach(btn => {
+  btn.addEventListener('click', async () => {
+    const text = btn.dataset.copy;
+    try {
+      await navigator.clipboard.writeText(text);
+      btn.textContent = '已复制';
+    } catch {
+      btn.textContent = text;
+    }
+    btn.classList.add('copied');
+    setTimeout(() => {
+      btn.textContent = '复制微信号';
+      btn.classList.remove('copied');
+    }, 1600);
+  });
+});
+
+const form = document.getElementById('contactForm');
+const statusEl = document.getElementById('formStatus');
+const submitBtn = document.getElementById('submitBtn');
+const submitLabel = submitBtn.textContent;
+const fields = {
+  name: document.getElementById('name'),
+  contact: document.getElementById('contact'),
+  projectType: document.getElementById('projectType'),
+  message: document.getElementById('message'),
+  website: document.getElementById('website'),
+};
+
+function setStatus(kind, text) {
+  statusEl.hidden = false;
+  statusEl.className = `form-status ${kind}`;
+  statusEl.textContent = text;
+}
+
+form.addEventListener('submit', async event => {
+  event.preventDefault();
+  if (submitBtn.disabled) return;
+  const payload = {
+    name: fields.name.value.trim(),
+    contact: fields.contact.value.trim(),
+    project_type: fields.projectType.value,
+    message: fields.message.value.trim(),
+    website: fields.website.value,
+  };
+  if (!payload.name || !payload.contact || !payload.message) {
+    setStatus('error', '名字、联系方式和想法都填一下，我才知道怎么回你。');
+    return;
+  }
+
+  submitBtn.disabled = true;
+  submitBtn.textContent = '发送中…';
+  statusEl.hidden = true;
+  let sent = false;
+  try {
+    const response = await fetch('/functions/v1/app/api/messages', {
+      method: 'POST',
+      headers: { 'content-type': 'application/json' },
+      credentials: 'same-origin',
+      body: JSON.stringify(payload),
+    });
+    let result = null;
+    try { result = await response.json(); } catch {}
+    if (response.ok && result && result.ok === true) {
+      sent = true;
+      form.reset();
+      setStatus('success', '收到了，我会在 24 小时内回复你。急的话直接加微信 jpruby。');
+      submitBtn.textContent = '已发送';
+      setTimeout(() => {
+        submitBtn.disabled = false;
+        submitBtn.textContent = submitLabel;
+      }, 2500);
+      return;
+    }
+    const errors = {
+      invalid_input: '内容格式有点问题，检查一下名字、联系方式和留言再发。',
+      payload_too_large: '内容太长了，精简一下再发。',
+      rate_limited: '发送太频繁了，过几分钟再试，或直接加微信 jpruby。',
+      service_not_configured: '留言功能还在配置中，先加微信 jpruby 找我。',
+      database_unavailable: '服务暂时不可用，稍后再试，或直接加微信 jpruby。',
+    };
+    setStatus('error', (result && errors[result.error]) || '没发出去，稍后再试，或直接加微信 jpruby。');
+  } catch {
+    setStatus('error', '网络好像断了，检查一下连接再试，或直接加微信 jpruby。');
+  } finally {
+    if (!sent) {
+      submitBtn.disabled = false;
+      submitBtn.textContent = submitLabel;
+    }
+  }
+});
+</script>
+
+</body>
+</html>

@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>留言收件箱 · Solo Dev</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <style>
+    .admin-top { padding: 22px 0; border-bottom: 1px solid var(--border); }
+    .admin-top .container { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+    .admin-top-badge {
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+    }
+    .admin-main { position: relative; z-index: 1; padding: 56px 0 100px; min-height: 70vh; }
+    .admin-gate { max-width: 520px; margin: 32px auto 0; padding: 40px; }
+    .admin-gate h1 { font-size: 1.8rem; margin: 10px 0 12px; }
+    .admin-gate > p { color: var(--text-secondary); font-size: 0.9rem; line-height: 1.7; }
+    .admin-gate-form { display: flex; flex-direction: column; gap: 12px; margin-top: 26px; }
+    .admin-gate-form label { font-size: 0.85rem; font-weight: 600; }
+    .admin-gate-form input {
+      padding: 14px 18px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 1rem;
+      font-family: var(--font);
+    }
+    .admin-gate-form input:focus {
+      outline: none;
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px var(--accent-glow);
+    }
+    .admin-gate-form .form-status { margin-top: 4px; }
+    .admin-toolbar {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+      margin-bottom: 24px;
+    }
+    .admin-toolbar h1 { font-size: 1.8rem; }
+    .admin-toolbar p { color: var(--text-secondary); font-size: 0.85rem; margin-top: 6px; }
+    .admin-actions { display: flex; gap: 10px; }
+    .admin-list { display: flex; flex-direction: column; gap: 18px; margin-top: 20px; }
+    .admin-card { padding: 26px; }
+    .admin-card-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .admin-card-who { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+    .admin-card-who h2 { font-size: 1.05rem; }
+    .admin-card time { font-size: 0.78rem; color: var(--text-muted); font-family: var(--font-mono); white-space: nowrap; }
+    .admin-contact {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin: 14px 0;
+      font-size: 0.85rem;
+      color: var(--text-secondary);
+    }
+    .admin-contact strong { color: var(--accent-light); font-family: var(--font-mono); font-weight: 600; }
+    .admin-message {
+      font-size: 0.92rem;
+      line-height: 1.75;
+      color: var(--text-secondary);
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 14px 0 18px;
+    }
+    .admin-card-actions { display: flex; justify-content: flex-end; }
+    .admin-delete { border-color: rgba(255, 99, 99, 0.35); color: #ff9b9b; }
+    .admin-delete:hover { border-color: rgba(255, 99, 99, 0.7); color: #ffc0c0; }
+    .admin-empty { max-width: 560px; margin: 32px auto 0; padding: 48px 32px; text-align: center; }
+    .admin-empty h2 { font-size: 1.1rem; margin-bottom: 8px; }
+    .admin-empty p { color: var(--text-secondary); font-size: 0.9rem; }
+    @media (max-width: 640px) {
+      .admin-main { padding: 36px 0 72px; }
+      .admin-gate { padding: 28px 24px; margin-top: 16px; }
+      .admin-card { padding: 22px; }
+      .admin-toolbar h1 { font-size: 1.45rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header class="admin-top">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><span class="dot"></span>Solo Dev</a>
+    <span class="admin-top-badge">留言收件箱</span>
+  </div>
+</header>
+
+<main class="admin-main">
+  <div class="container">
+    <section id="gate" class="glass admin-gate">
+      <span class="section-label">Admin</span>
+      <h1>留言收件箱</h1>
+      <p>输入管理密码查看访客留言。密码只保存在当前标签页，关闭后自动失效。</p>
+      <form id="gateForm" class="admin-gate-form">
+        <label for="passcode">管理密码</label>
+        <input type="password" id="passcode" autocomplete="current-password" required>
+        <button type="submit" class="btn btn-primary" id="gateBtn" style="justify-content: center;">进入</button>
+        <p id="gateError" class="form-status error" role="alert" hidden></p>
+      </form>
+    </section>
+
+    <section id="inbox" hidden>
+      <div class="admin-toolbar">
+        <div>
+          <h1>留言收件箱</h1>
+          <p id="inboxMeta">加载中…</p>
+        </div>
+        <div class="admin-actions">
+          <button type="button" class="btn btn-secondary btn-sm" id="refreshBtn">刷新</button>
+          <button type="button" class="btn btn-secondary btn-sm" id="logoutBtn">退出</button>
+        </div>
+      </div>
+      <div id="inboxStatus" class="form-status error" role="alert" hidden></div>
+      <div id="messageList" class="admin-list"></div>
+      <div id="emptyState" class="glass admin-empty" hidden>
+        <h2>还没有留言</h2>
+        <p>把联系页链接发出去，访客提交后会出现在这里。</p>
+      </div>
+    </section>
+  </div>
+</main>
+
+<script>
+const STORAGE_KEY = 'solo-dev-admin-passcode';
+const gate = document.getElementById('gate');
+const inbox = document.getElementById('inbox');
+const gateForm = document.getElementById('gateForm');
+const passcodeInput = document.getElementById('passcode');
+const gateBtn = document.getElementById('gateBtn');
+const gateError = document.getElementById('gateError');
+const inboxMeta = document.getElementById('inboxMeta');
+const inboxStatus = document.getElementById('inboxStatus');
+const list = document.getElementById('messageList');
+const emptyState = document.getElementById('emptyState');
+const refreshBtn = document.getElementById('refreshBtn');
+const logoutBtn = document.getElementById('logoutBtn');
+
+let passcode = '';
+let currentItems = [];
+
+function request(path, options = {}) {
+  return fetch(path, {
+    ...options,
+    headers: { 'x-admin-passcode': passcode },
+    credentials: 'same-origin',
+  }).then(async response => {
+    let body = null;
+    try { body = await response.json(); } catch {}
+    return { response, body };
+  });
+}
+
+function setStatus(kind, text) {
+  inboxStatus.hidden = false;
+  inboxStatus.className = `form-status ${kind}`;
+  inboxStatus.textContent = text;
+}
+
+function formatDate(value) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value || '';
+  return new Intl.DateTimeFormat('zh-CN', { dateStyle: 'medium', timeStyle: 'short' }).format(date);
+}
+
+function handleUnauthorized(message) {
+  sessionStorage.removeItem(STORAGE_KEY);
+  passcode = '';
+  currentItems = [];
+  inbox.hidden = true;
+  gate.hidden = false;
+  gateError.hidden = !message;
+  if (message) gateError.textContent = message;
+  passcodeInput.focus();
+}
+
+function render(items) {
+  list.textContent = '';
+  emptyState.hidden = items.length > 0;
+  if (items.length === 0) {
+    inboxMeta.textContent = '还没有留言';
+  } else if (items.length >= 100) {
+    inboxMeta.textContent = '最多显示最近 100 条留言';
+  } else {
+    inboxMeta.textContent = `共 ${items.length} 条留言`;
+  }
+
+  for (const item of items) {
+    const card = document.createElement('article');
+    card.className = 'glass admin-card';
+
+    const head = document.createElement('div');
+    head.className = 'admin-card-head';
+    const who = document.createElement('div');
+    who.className = 'admin-card-who';
+    const name = document.createElement('h2');
+    name.textContent = item.name || '匿名';
+    who.append(name);
+    if (item.project_type) {
+      const tag = document.createElement('span');
+      tag.className = 'tag';
+      tag.textContent = item.project_type;
+      who.append(tag);
+    }
+    const time = document.createElement('time');
+    time.dateTime = item.created_at || '';
+    time.textContent = formatDate(item.created_at);
+    head.append(who, time);
+
+    const contactRow = document.createElement('div');
+    contactRow.className = 'admin-contact';
+    const contactLabel = document.createElement('span');
+    contactLabel.textContent = '联系方式';
+    const contact = document.createElement('strong');
+    contact.textContent = item.contact || '—';
+    const copyBtn = document.createElement('button');
+    copyBtn.type = 'button';
+    copyBtn.className = 'copy-btn';
+    copyBtn.textContent = '复制';
+    copyBtn.dataset.action = 'copy';
+    copyBtn.dataset.contact = item.contact || '';
+    contactRow.append(contactLabel, contact, copyBtn);
+
+    const message = document.createElement('p');
+    message.className = 'admin-message';
+    message.textContent = item.message || '';
+
+    const actions = document.createElement('div');
+    actions.className = 'admin-card-actions';
+    const del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'btn btn-secondary btn-sm admin-delete';
+    del.textContent = '删除';
+    del.dataset.action = 'delete';
+    del.dataset.id = item.id;
+    actions.append(del);
+
+    card.append(head, contactRow, message, actions);
+    list.append(card);
+  }
+}
+
+async function loadMessages() {
+  inboxStatus.hidden = true;
+  refreshBtn.disabled = true;
+  refreshBtn.textContent = '刷新中…';
+  try {
+    const { response, body } = await request('/functions/v1/app/api/messages?limit=100', { method: 'GET' });
+    if (response.status === 401) {
+      handleUnauthorized('密码不对，或登录已过期，请重新输入。');
+      return false;
+    }
+    if (response.status === 503) {
+      setStatus('error', body && body.error === 'service_not_configured'
+        ? '还没配置管理密码：请在站点设置里添加 ADMIN_PASSCODE 后再试。'
+        : '服务暂时不可用，稍后重试。');
+      return false;
+    }
+    if (response.status === 429) {
+      setStatus('error', '尝试次数太多，过几分钟再试。');
+      return false;
+    }
+    if (!response.ok || !body || !Array.isArray(body.items)) {
+      setStatus('error', '没能加载留言，稍后重试。');
+      return false;
+    }
+    currentItems = body.items;
+    render(currentItems);
+    return true;
+  } catch {
+    setStatus('error', '网络好像断了，检查连接后重试。');
+    return false;
+  } finally {
+    refreshBtn.disabled = false;
+    refreshBtn.textContent = '刷新';
+  }
+}
+
+async function deleteMessage(id, button) {
+  if (!id) return;
+  if (!window.confirm('删除这条留言？删除后无法恢复。')) return;
+  button.disabled = true;
+  button.textContent = '删除中…';
+  try {
+    const { response, body } = await request(`/functions/v1/app/api/messages/${id}`, { method: 'DELETE' });
+    if (response.ok && body && body.ok === true) {
+      currentItems = currentItems.filter(item => item.id !== id);
+      render(currentItems);
+      return;
+    }
+    if (response.status === 401) {
+      handleUnauthorized('登录已过期，请重新输入密码。');
+      return;
+    }
+    setStatus('error', response.status === 429 ? '操作太频繁，过几分钟再试。' : '删除失败，稍后重试。');
+  } catch {
+    setStatus('error', '网络好像断了，删除可能没成功，刷新后再确认。');
+  } finally {
+    if (document.body.contains(button)) {
+      button.disabled = false;
+      button.textContent = '删除';
+    }
+  }
+}
+
+gateForm.addEventListener('submit', async event => {
+  event.preventDefault();
+  const value = passcodeInput.value.trim();
+  if (!value) return;
+  passcode = value;
+  gateError.hidden = true;
+  gateBtn.disabled = true;
+  gateBtn.textContent = '验证中…';
+  const ok = await loadMessages();
+  gateBtn.disabled = false;
+  gateBtn.textContent = '进入';
+  if (ok) {
+    sessionStorage.setItem(STORAGE_KEY, passcode);
+    gate.hidden = true;
+    inbox.hidden = false;
+    passcodeInput.value = '';
+  }
+});
+
+refreshBtn.addEventListener('click', () => { loadMessages(); });
+
+logoutBtn.addEventListener('click', () => {
+  handleUnauthorized(false);
+});
+
+list.addEventListener('click', event => {
+  const button = event.target.closest('button[data-action]');
+  if (!button) return;
+  if (button.dataset.action === 'delete') {
+    deleteMessage(button.dataset.id, button);
+    return;
+  }
+  if (button.dataset.action === 'copy') {
+    const text = button.dataset.contact;
+    if (!text) return;
+    navigator.clipboard.writeText(text).then(() => {
+      button.textContent = '已复制';
+    }).catch(() => {
+      button.textContent = text;
+    }).finally(() => {
+      button.classList.add('copied');
+      setTimeout(() => {
+        button.textContent = '复制';
+        button.classList.remove('copied');
+      }, 1600);
+    });
+  }
+});
+
+const stored = sessionStorage.getItem(STORAGE_KEY);
+if (stored) {
+  passcode = stored;
+  gate.hidden = true;
+  inbox.hidden = false;
+  loadMessages();
+} else {
+  passcodeInput.focus();
+}
+</script>
+
+</body>
+</html>

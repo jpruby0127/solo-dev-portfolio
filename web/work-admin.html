@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>运营管理后台 — 产品背后的系统</title>
+  <meta name="description" content="用户看得见的是 App，看不见的是这套后台。四级角色体系、数据看板、AI 成本控制。">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<nav class="nav">
+  <div class="container">
+    <a href="index.html" class="nav-logo"><span class="dot"></span>Solo Dev</a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="index.html">首页</a></li>
+      <li><a href="index.html#works" class="active">作品</a></li>
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务与报价</a></li>
+      <li><a href="contact.html" class="nav-cta">聊聊你的想法</a></li>
+    </ul>
+    <button class="nav-toggle" id="navToggle" aria-label="菜单">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</nav>
+
+<section class="detail-hero">
+  <div class="container">
+    <div class="detail-hero-info">
+      <span class="section-label">Project 02</span>
+      <h1>运营管理后台</h1>
+      <p class="work-oneliner">用户看得见的是 App，看不见的是这套后台。</p>
+      <div class="work-tags" style="margin: 20px 0;">
+        <span class="tag">Node.js</span>
+        <span class="tag">权限矩阵</span>
+        <span class="tag">数据看板</span>
+        <span class="tag">限流引擎</span>
+        <span class="tag">SQLite</span>
+      </div>
+      <div class="work-actions">
+        <a href="#backend-preview" class="btn btn-primary btn-sm">看看后台长什么样</a>
+      </div>
+    </div>
+    <div class="browser-frame">
+      <div class="browser-bar">
+        <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+        <span class="browser-url">管理后台 · 运营总览</span>
+      </div>
+      <div class="frame-crop">
+        <img src="assets/images/admin-panel.jpg" alt="运营管理后台：功能开关、用户统计、业务数据与 AI 用量" width="730" height="3200">
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-section">
+  <div class="container">
+    <h2>核心亮点</h2>
+    <div class="detail-features">
+      <div class="detail-feature glass">
+        <h4>四级角色体系</h4>
+        <p>超管 / 管理员 / VIP / 普通用户，权限矩阵精确到每个接口，细粒度控制。</p>
+      </div>
+      <div class="detail-feature glass">
+        <h4>防误操作设计</h4>
+        <p>超管不可被删除、不可自我降级，注册信息不被登录流程覆盖，关键操作二次确认。</p>
+      </div>
+      <div class="detail-feature glass">
+        <h4>数据看板</h4>
+        <p>注册/活跃、AI 用量、访客来源归属地、存储用量，一屏掌握所有关键指标。</p>
+      </div>
+      <div class="detail-feature glass">
+        <h4>AI 成本控制</h4>
+        <p>按用户按天限流，失败不扣次数，异常可一键应急关闭，成本完全可控。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="detail-section" id="backend-preview">
+  <div class="container">
+    <div class="gallery-head">
+      <div>
+        <h2>后台长什么样</h2>
+        <p class="gallery-hint">真实运营数据 · 一屏看全</p>
+      </div>
+    </div>
+    <div style="display: grid; grid-template-columns: minmax(0, 420px) 1fr; gap: 48px; align-items: start;" class="admin-detail-grid">
+      <div class="browser-frame">
+        <div class="browser-bar">
+          <span class="browser-dot"></span><span class="browser-dot"></span><span class="browser-dot"></span>
+          <span class="browser-url">管理后台</span>
+        </div>
+        <img src="assets/images/admin-panel.jpg" alt="管理后台完整界面：功能开关、用户管理、用户统计、业务数据、AI 用量、访客来源、数据用量与版本信息" width="730" height="3200" loading="lazy">
+      </div>
+      <div>
+        <ul class="entry-notes">
+          <li><strong>功能开关</strong> — AI 能力一键开关，出问题 10 秒内止损</li>
+          <li><strong>用户统计</strong> — 注册、未注册访客、今日与近 7 天活跃</li>
+          <li><strong>业务数据</strong> — 饮食记录、饮水打卡、目标用户数</li>
+          <li><strong>AI 用量</strong> — 今日调用、累计调用、识餐与建议次数分开统计</li>
+          <li><strong>访客来源</strong> — 按省份城市归属地聚合，看清用户从哪来</li>
+          <li><strong>数据用量</strong> — 数据库、文件存储、照片与头像占用，容量心里有数</li>
+        </ul>
+        <p style="font-size: 0.85rem; color: var(--text-muted);">截图来自真实运行中的后台，数据实时刷新。</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-section">
+  <div class="container">
+    <h2>需要一套后台系统？</h2>
+    <p>权限、数据、运维，一步到位。</p>
+    <div class="cta-actions">
+      <a href="contact.html" class="btn btn-primary">聊聊你的想法</a>
+      <a href="index.html#works" class="btn btn-secondary">看更多作品</a>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="container">
+    <div class="footer-copy">&copy; 2026 Solo Dev. 一个人的全栈团队 · 微信 jpruby</div>
+    <ul class="footer-links">
+      <li><a href="about.html">关于我</a></li>
+      <li><a href="services.html">服务</a></li>
+      <li><a href="contact.html">联系</a></li>
+    </ul>
+  </div>
+</footer>
+
+<style>
+@media (max-width: 768px) {
+  .admin-detail-grid { grid-template-columns: 1fr !important; gap: 32px !important; }
+}
+</style>
+
+<script>
+document.getElementById('navToggle').addEventListener('click', () => {
+  document.getElementById('navLinks').classList.toggle('open');
+});
+</script>
+
+</body>
+</html>
