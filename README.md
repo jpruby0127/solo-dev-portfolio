@@ -2,12 +2,14 @@
 
 一个可以直接改成自己作品集的个人站点模板：暗黑玻璃拟态、移动端优先、纯静态前端，外加一套**真的能收留言**的后端——留言写进数据库，你在手机上打开 `/admin.html` 输密码就能看。
 
-不是只有一张好看的首屏：5 个主页面 + 3 个作品详情页 + 一个受密码保护的留言收件箱，全部可点、可跑、可改。
+不是只有一张好看的首屏：4 个主页面 + 3 个作品详情页 + 一个受密码保护的留言收件箱，全部可点、可跑、可改。
 
 - **在线示例**：<https://solo-fullstack-juwq2q96p45.qoder.zone>
 - **技术形态**：HTML / CSS / 原生 JavaScript + 服务端函数 + PostgreSQL
 - **构建步骤**：没有。前端是静态文件，直接部署
 - **许可证**：MIT，可自由修改和商用
+
+![站点首页](docs/preview.jpg)
 
 ---
 
@@ -313,6 +315,8 @@ db.from(table).delete().eq(column, value)
 │   ├── fake-db.mjs               # 内存数据库适配器
 │   ├── preview-server.mjs        # 本地静态站 + API 预览
 │   └── messages-routes.test.mjs  # 留言路由检查
+├── docs/
+│   └── preview.jpg               # README 首页预览图
 ├── package.json
 ├── LICENSE
 └── README.md
