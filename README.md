@@ -8,6 +8,7 @@
 - **技术形态**：HTML / CSS / 原生 JavaScript + 服务端函数 + PostgreSQL
 - **构建步骤**：没有。前端是静态文件，直接部署
 - **许可证**：MIT，可自由修改和商用
+- **交接文档**：[HANDOFF.md](HANDOFF.md)，给接手改版和重新部署的人
 
 ![站点首页](docs/preview.jpg)
 
@@ -319,6 +320,7 @@ db.from(table).delete().eq(column, value)
 │   └── preview.jpg               # README 首页预览图
 ├── package.json
 ├── LICENSE
+├── HANDOFF.md
 └── README.md
 ```
 
